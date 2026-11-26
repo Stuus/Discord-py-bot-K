@@ -31,26 +31,26 @@
   listener_id: #The channel ID.
 
 - !BotInfo
-  bot_name: K
-  data_id: 0
-  owner: 673156876095193088
-  command_prefix: ">K"
+  bot_name:
+  data_id: 
+  owner: 
+  command_prefix:
   colour: 
-    - 20
-    - 215
-    - 215
+    - 255
+    - 255
+    - 255
   listener_id: 
 
 - !BotInfo
-  bot_name: ★☆★☆★
-  data_id: 1
-  owner: 673156876095193088
-  command_prefix: "__bot "
-  colour:
-    - 20
-    - 20
-    - 125
-  listener_id:
+  bot_name:
+  data_id: 
+  owner: 
+  command_prefix:
+  colour: 
+    - 255
+    - 255
+    - 255
+  listener_id: 
 
 - !BotInfo
   bot_name: 
