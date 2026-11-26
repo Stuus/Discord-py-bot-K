@@ -14,6 +14,8 @@ import asyncio
 import datetime
 import discord
 import dotenv
+import io
+import matplotlib
 import os
 import random
 import sys
@@ -38,7 +40,7 @@ async def check_dependencies(c_list: list, cog_name: str):
         return
     
     #Check if packaged
-    if hasattr(sys, 'frozen'):
+    if hasattr(sys, 'froze  n'):
         base_path = os.path.dirname(sys.executable)
     else:
         base_path = os.path.abspath(".")
@@ -73,7 +75,7 @@ class CogRead:
 
         if os.path.exists(cogs_path):
             for Filename in os.listdir(cogs_path):
-                if Filename.startswith('cog'):
+                if Filename.startswith('cog') and Filename.endswith('.py'):
                     add = str(f'Cogs.{Filename[:-3]}')
                     cogs.append(add)
         else:
@@ -115,7 +117,14 @@ class Client(commands.AutoShardedBot):
 
 if __name__ == "__main__":
     try:
-        load_dotenv()
+        if getattr(sys, 'frozen', False):
+            exe_env_path = os.path.join(os.path.dirname(sys.executable), ".env")
+            if os.path.exists(exe_env_path):
+                load_dotenv(dotenv_path=exe_env_path)
+            else:
+                load_dotenv()
+        else:
+            load_dotenv()
         env_token = os.getenv(f"{ConfigInfo.bot_name}_TOKEN")
         
         shard_kwargs: dict[str, typing.Any] = {}
