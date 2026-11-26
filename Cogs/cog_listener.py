@@ -20,14 +20,15 @@ class CogListener(commands.Cog):
         return message.content or str(message)
 
     async def log_message(self, message: Message, action_prefix: str, color_code: str, discord_log_fmt: str, before_message: Optional[Message] = None):
+        guild_id = message.guild.id if message.guild else None
         guild_name = message.guild.name if message.guild else f"DM-{message.author.name}"
-            
+
         output_channel = self.client.get_channel(ConfigInfo.listener_id)
         if message.channel == output_channel:
             return
 
         now = str(datetime.datetime.now())[:-7]
-        
+
         msg = self._get_msg_content(message)
         if len(message.embeds) >= 1:
             tmp = f'  {color_code}{action_prefix}embed : [{msg}]{C.reset}'
@@ -37,7 +38,7 @@ class CogListener(commands.Cog):
             tmp = f'  {color_code}{action_prefix}say : {msg}{C.reset}'
 
         # output to console
-        out = f'{C.gray}{now} {C.blue}[{guild_name}]  {C.reset}@{message.channel}  {C.red}{message.author.name}{C.reset}'
+        out = f'{C.gray}{now} {C.blue}[{guild_name}|{guild_id}]  {C.reset}@[{message.channel}/{message.id}]  {C.red}{message.author.name}{C.reset}'
         print(out + tmp)
 
         # send in msg channel
@@ -52,7 +53,7 @@ class CogListener(commands.Cog):
             if before_message:
                 format_kwargs["b_msg"] = self._get_msg_content(before_message)
                 format_kwargs["a_msg"] = msg
-                
+
             discord_out = discord_log_fmt.format(**format_kwargs)
             await output_channel.send(discord_out)
             
